@@ -12,12 +12,12 @@
 body{margin:0;background:var(--bg);color:#edf5ff;font-family:Arial,sans-serif}
 header{padding:19px 5%;background:#0d1420;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--blue)}
-.status{font-size:12px;color:var(--green)}
+.status{font-size:12px;color:var(--muted)}
 main{max-width:1200px;margin:auto;padding:20px}
 h2{font-size:15px;letter-spacing:1px;text-transform:uppercase;margin:0 0 15px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:17px}
 .dashboard{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
-.carbox{background:linear-gradient(140deg,#17263b,#0b111d);border-radius:12px;padding:20px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.carbox{background:linear-gradient(140deg,#17263b,#0b111d);border-radius:12px;padding:20px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
 .carname{font-size:25px;font-weight:900}.carinfo{color:var(--muted);font-size:12px}
 .engine-icon{font-size:65px;text-align:center;filter:drop-shadow(0 0 18px #00bfff66)}
 .gauges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -33,36 +33,34 @@ h2{font-size:15px;letter-spacing:1px;text-transform:uppercase;margin:0 0 15px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 button,select{background:#1a293d;color:white;border:1px solid #334a66;padding:13px;border-radius:8px;font-weight:bold;cursor:pointer}
 button:hover{border-color:var(--blue);background:#203953}
+button:disabled{opacity:.45;cursor:not-allowed}
 .start{background:#087b58;border-color:#0ba777}.stop{background:#8c2634;border-color:#bd3545}
 .throttle{background:#07111e;border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center}
 #throttle{width:100%;accent-color:var(--blue);height:35px;cursor:pointer}
 .throttlevalue{font-size:35px;font-weight:900;color:var(--blue)}
 label{display:block;color:var(--muted);font-size:11px;margin:16px 0 7px}
 select{width:100%}input[type=range]{width:100%;accent-color:var(--blue)}
-.gears{display:flex;gap:7px;flex-wrap:wrap}.gears button{flex:1;min-width:40px}
+.gears{display:flex;gap:7px;flex-wrap:wrap}
+.gears button{flex:1;min-width:40px}
 .gears .selected{background:var(--blue);color:#00121c;border-color:var(--blue)}
+.gears button{padding:12px 7px}
 .data{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .datacard{background:#09111d;padding:13px;border-radius:9px}
-.datacard small{color:var(--muted);font-size:10px}.datacard strong{display:block;font-size:20px;margin-top:7px}
+.datacard small{color:var(--muted);font-size:10px}
+.datacard strong{display:block;font-size:20px;margin-top:7px}
 .dynograph{width:100%;height:130px;background:#080f19;border-radius:9px}
 .audio-upload{background:#09111d;border:1px dashed #36516f;border-radius:10px;padding:14px;margin-top:12px}
 .audio-upload input{width:100%;color:#91a9c6;font-size:12px}
 .audio-upload small{display:block;color:#91a9c6;line-height:1.5;margin-top:8px}
 .warning{font-size:11px;color:#9aabc0;line-height:1.6}
-
-/* ONE SHARED PHOTO HOLDER */
-.photo-tabs{display:flex;gap:9px;margin-bottom:12px}
-.photo-tabs button{flex:1;background:#09111d;color:#9aabc0;border-color:#253348}
-.photo-tabs button.selected{background:#07334a;color:#00c8ff;border-color:#00c8ff}
-.photo-viewer{position:relative;min-height:280px;background:radial-gradient(ellipse at center,#17283c,#070c14 75%);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.photo-viewer img{display:none;width:100%;height:320px;object-fit:contain;background:#070c14}
-.photo-placeholder{text-align:center;padding:35px 20px;color:#91a9c6}
-.photo-placeholder .big{font-size:52px;margin-bottom:12px}
-.photo-placeholder strong{display:block;color:#e5f3ff;font-size:15px;margin-bottom:8px}
-.photo-placeholder small{font-size:11px;line-height:1.6}
-.photo-caption{font-size:12px;color:#dceaff;margin-top:10px}
-.photo-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px}
-
+.photo-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.photo-tabs button{background:#09111d;border:1px solid var(--line);color:#91a9c6}
+.photo-tabs button.active{background:#08344a;border-color:var(--blue);color:var(--blue)}
+.photo-viewer{height:280px;background:radial-gradient(ellipse at center,#17283c,#080d16 75%);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.photo-viewer img{width:100%;height:100%;object-fit:contain;display:none}
+.photo-placeholder{text-align:center;color:#91a9c6;padding:20px}
+.photo-placeholder strong{display:block;color:#edf5ff;font-size:17px;margin:12px 0 7px}
+.photo-caption{font-size:12px;color:#91a9c6;margin-top:10px}
 .exhaust-scene{height:180px;background:radial-gradient(ellipse at 50% 90%,#1b2a3d,#080d16 70%);border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px}
 .rear-car{width:210px;height:78px;background:linear-gradient(#28394c,#101b2b);border:2px solid #516780;border-radius:40px 40px 15px 15px;position:relative;box-shadow:0 10px 25px #000}
 .rear-car:before{content:"";position:absolute;width:100px;height:34px;left:53px;top:-21px;background:#1c2d42;border:2px solid #526980;border-radius:40px 40px 5px 5px}
@@ -71,142 +69,231 @@ select{width:100%}input[type=range]{width:100%;accent-color:var(--blue)}
 .flame{position:absolute;bottom:3px;width:17px;height:0;opacity:0;z-index:2;filter:blur(.3px);transform-origin:top center;background:linear-gradient(90deg,#ff3b00,#ffb000 45%,#fff6a0);clip-path:polygon(20% 0,80% 0,100% 65%,50% 100%,0 65%)}
 .flame.left{left:21px}.flame.right{right:21px}
 .exhaust-scene.burst .flame{height:54px;opacity:1;animation:flamePop .16s infinite alternate}
-@keyframes flamePop{from{transform:scaleY(.7) scaleX(.8);filter:blur(.6px)}to{transform:scaleY(1.1) scaleX(1.15);filter:blur(1.5px)}}
+@keyframes flamePop{from{transform:scaleY(.7) scaleX(.8)}to{transform:scaleY(1.1) scaleX(1.15)}}
 .exhaust-note{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.5}
 .bottom{color:#71849b;text-align:center;font-size:11px;padding:20px}
-@media(max-width:700px){.dashboard{grid-template-columns:1fr}.data{grid-template-columns:repeat(2,1fr)}header{padding:15px}main{padding:12px}.photo-viewer{min-height:220px}.photo-viewer img{height:230px}.photo-tabs{gap:6px}.photo-tabs button{padding:11px 5px;font-size:11px}}
+@media(max-width:700px){
+ .dashboard{grid-template-columns:1fr}
+ .data{grid-template-columns:repeat(2,1fr)}
+ header{padding:15px}
+ main{padding:12px}
+ .photo-viewer{height:220px}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">BRZ'S <span>ENGINE LAB</span></div><div class="status" id="soundState">● ENGINE OFF</div></header>
+<header>
+ <div class="logo">BRZ'S <span>ENGINE LAB</span></div>
+ <div class="status" id="soundState">● ENGINE OFF</div>
+</header>
+
 <main>
- <div class="dashboard">
-  <section class="panel">
-   <h2>Vehicle testing bay</h2>
-   <div class="carbox">
-    <div><div class="carname" id="carTitle">Nissan GT-R R35</div><div class="carinfo" id="carInfo">3.8L V6 Twin Turbo · AWD</div></div>
-    <div class="engine-icon">🏎️</div>
-    <div class="carinfo">BRZ PERFORMANCE TESTING SYSTEM</div>
+<div class="dashboard">
+ <section class="panel">
+  <h2>Vehicle testing bay</h2>
+  <div class="carbox">
+   <div>
+    <div class="carname" id="carTitle">Nissan GT-R R35</div>
+    <div class="carinfo" id="carInfo">3.8L V6 Twin Turbo · AWD</div>
    </div>
-   <label>SELECT VEHICLE</label>
-   <select id="carSelect">
-    <option value="gtr">Nissan GT-R R35</option>
-    <option value="supra">Toyota Supra MK4</option>
-    <option value="r8">Audi R8 V10</option>
-    <option value="m4">BMW M4 Competition</option>
-    <option value="lambo">Lamborghini Huracán</option>
-    <option value="jesko">Koenigsegg Jesko</option>
-    <option value="focus">Ford Focus RS Mk2 2.5L</option>
-    <option value="v8">Ford Mustang V8</option>
-    <option value="911">Porsche 911 GT3 RS</option>
-   </select>
-  </section>
-  <section class="panel">
-   <h2>Live engine instruments</h2>
-   <div class="gauges">
-    <div class="gauge"><small>ENGINE RPM</small><strong id="rpm">0</strong><span> REV / MIN</span></div>
-    <div class="gauge"><small>ENGINE SPEED</small><strong id="speed">0</strong><span> MPH</span></div>
-    <div class="gauge"><small>BOOST PRESSURE</small><strong id="boost">0.0</strong><span> BAR</span></div>
-    <div class="gauge"><small>ENGINE TEMP</small><strong id="temp">20</strong><span> °C</span></div>
-   </div>
-   <div class="rpmarea"><div class="rpmtop"><span>RPM LIMIT</span><span id="rpmLimit">7,500 RPM</span></div><div class="bar"><div class="barfill" id="rpmBar"></div></div><div class="limiter-state" id="limiterState">REV LIMITER READY</div></div>
-  </section>
+   <div class="engine-icon">🏎️</div>
+   <div class="carinfo">BRZ PERFORMANCE TESTING SYSTEM</div>
+  </div>
+  <label>SELECT VEHICLE</label>
+  <select id="carSelect">
+   <option value="gtr">Nissan GT-R R35</option>
+   <option value="supra">Toyota Supra MK4</option>
+   <option value="r8">Audi R8 V10</option>
+   <option value="m4">BMW M4 Competition</option>
+   <option value="lambo">Lamborghini Huracán</option>
+   <option value="jesko">Koenigsegg Jesko</option>
+   <option value="focus">Ford Focus RS Mk2 2.5L</option>
+   <option value="v8">Ford Mustang 5.0 V8</option>
+   <option value="911">Porsche 911 GT3 RS</option>
+  </select>
+ </section>
+
+ <section class="panel">
+  <h2>Live engine instruments</h2>
+  <div class="gauges">
+   <div class="gauge"><small>ENGINE RPM</small><strong id="rpm">0</strong><span> REV / MIN</span></div>
+   <div class="gauge"><small>ENGINE SPEED</small><strong id="speed">0</strong><span> MPH</span></div>
+   <div class="gauge"><small>BOOST PRESSURE</small><strong id="boost">0.0</strong><span> BAR</span></div>
+   <div class="gauge"><small>ENGINE TEMP</small><strong id="temp">20</strong><span> °C</span></div>
+  </div>
+  <div class="rpmarea">
+   <div class="rpmtop"><span>RPM LIMIT</span><span id="rpmLimit">7,500 RPM</span></div>
+   <div class="bar"><div class="barfill" id="rpmBar"></div></div>
+   <div class="limiter-state" id="limiterState">REV LIMITER READY</div>
+  </div>
+ </section>
+</div>
+
+<section class="panel">
+ <h2>Engine controls</h2>
+ <div class="controls">
+  <button class="start" id="startBtn">⏻ START ENGINE</button>
+  <button class="stop" id="stopBtn">■ SHUT DOWN</button>
  </div>
- <section class="panel">
-  <h2>Engine controls</h2>
-  <div class="controls"><button class="start" id="startBtn">⏻ START ENGINE</button><button class="stop" id="stopBtn">■ SHUT DOWN</button></div>
-  <div class="throttle" style="margin-top:15px">
-   <div style="font-size:11px;color:#91a9c6">THROTTLE POSITION</div><div class="throttlevalue" id="throttleText">0%</div>
-   <input type="range" id="throttle" min="0" max="100" value="0">
-   <div style="display:flex;justify-content:space-between;font-size:10px;color:#8194ac"><span>0% IDLE</span><span>100% FULL THROTTLE</span></div>
-   <button id="revBtn" style="width:100%;margin-top:15px;background:#12334c">HOLD TO REV ENGINE</button>
-  </div>
-  <label>GEAR SELECTION</label>
-  <div class="gears" id="gears"><button class="selected" data-gear="N">N</button><button data-gear="1">1</button><button data-gear="2">2</button><button data-gear="3">3</button><button data-gear="4">4</button><button data-gear="5">5</button><button data-gear="6">6</button><button data-gear="7">7</button></div>
-  <div class="controls" style="margin-top:12px"><button id="upBtn">▲ SHIFT UP</button><button id="downBtn">▼ SHIFT DOWN</button></div>
- </section>
- <section class="panel"><h2>Performance data</h2><div class="data">
-  <div class="datacard"><small>HORSEPOWER</small><strong id="hp">0 HP</strong></div><div class="datacard"><small>TORQUE</small><strong id="torque">0 Nm</strong></div><div class="datacard"><small>BOOST</small><strong id="boost2">0.0 BAR</strong></div><div class="datacard"><small>ENGINE LOAD</small><strong id="load">0%</strong></div><div class="datacard"><small>EXHAUST TEMP</small><strong id="exhaust">20°C</strong></div><div class="datacard"><small>GEAR</small><strong id="gearDisplay">N</strong></div>
- </div></section>
- <section class="panel"><h2>Live dyno graph</h2><canvas id="graph" class="dynograph"></canvas><div style="display:flex;justify-content:space-between;color:#8194ac;font-size:10px;margin-top:8px"><span>LIVE ENGINE OUTPUT</span><span>HORSEPOWER / RPM</span></div></section>
 
- <!-- ONE PHOTO WINDOW WITH TWO SWITCHABLE VIEWS -->
- <section class="panel">
-  <h2>Vehicle photos</h2>
-  <div class="photo-tabs">
-   <button type="button" id="engineTab" class="selected">ENGINE BAY</button>
-   <button type="button" id="rearTab">REAR EXHAUST</button>
+ <div class="throttle" style="margin-top:15px">
+  <div style="font-size:11px;color:#91a9c6">THROTTLE POSITION</div>
+  <div class="throttlevalue" id="throttleText">0%</div>
+  <input type="range" id="throttle" min="0" max="100" value="0">
+  <div style="display:flex;justify-content:space-between;font-size:10px;color:#8194ac">
+   <span>0% IDLE</span><span>100% FULL THROTTLE</span>
   </div>
-  <div class="photo-viewer">
-   <img id="vehiclePhoto" alt="Selected vehicle photo">
-   <div class="photo-placeholder" id="photoPlaceholder">
-    <div class="big" id="photoIcon">🔧</div>
-    <strong id="photoPlaceholderTitle">ENGINE BAY</strong>
-    <small id="photoPlaceholderText">No verified engine-bay photo is loaded for this vehicle yet.</small>
-   </div>
-  </div>
-  <div class="photo-caption" id="photoCaption">Nissan GT-R R35 · Engine bay</div>
-  <div class="photo-note">Choose either tab to view that part of the selected car. Changing the vehicle updates this same photo window.</div>
- </section>
+  <button id="revBtn" style="width:100%;margin-top:15px;background:#12334c">HOLD TO REV ENGINE</button>
+ </div>
 
- <section class="panel"><h2>Animated exhaust test</h2><div class="exhaust-scene" id="exhaustScene"><div class="rear-car"><span class="tailpipe left"></span><span class="tailpipe right"></span><span class="flame left"></span><span class="flame right"></span></div></div><div class="exhaust-note" id="flameNote">Exhaust simulation is off. Flames are a visual game effect, not a real vehicle modification guide.</div></section>
- <section class="panel">
-  <h2>Sound settings</h2><label>REAL ENGINE RECORDING VOLUME</label><input id="volume" type="range" min="0" max="100" value="85">
-  <div class="audio-upload"><label style="margin-top:0">RECORDING FOR THE SELECTED CAR</label><input type="file" id="recordingFile" accept="audio/*">
-   <small id="recordingStatus">No recording saved for this car yet. Add an audio file below.</small>
-   <small>Recordings are saved in this browser separately for each car. The simulator plays your recording; it does not invent an exact real-car recording.</small>
-   <small><a href="https://muted.io/performance-cars/" target="_blank" rel="noopener" style="color:#00c8ff">Free CC0 performance-car recording pack ↗</a></small>
-   <button id="clearRecording" type="button" style="width:100%;margin-top:10px">REMOVE THIS CAR'S RECORDING</button>
+ <label>GEAR SELECTION</label>
+ <div class="gears" id="gears">
+  <button class="selected" data-gear="N">N</button>
+  <button data-gear="1">1</button>
+  <button data-gear="2">2</button>
+  <button data-gear="3">3</button>
+  <button data-gear="4">4</button>
+  <button data-gear="5">5</button>
+  <button data-gear="6">6</button>
+  <button data-gear="7">7</button>
+ </div>
+ <div class="controls" style="margin-top:12px">
+  <button id="upBtn">▲ SHIFT UP</button>
+  <button id="downBtn">▼ SHIFT DOWN</button>
+ </div>
+ <p class="warning">Use the gear buttons or keyboard Q/E to change gear. W or the throttle slider revs the engine.</p>
+</section>
+
+<section class="panel">
+ <h2>Performance data</h2>
+ <div class="data">
+  <div class="datacard"><small>HORSEPOWER</small><strong id="hp">0 HP</strong></div>
+  <div class="datacard"><small>TORQUE</small><strong id="torque">0 Nm</strong></div>
+  <div class="datacard"><small>BOOST</small><strong id="boost2">0.0 BAR</strong></div>
+  <div class="datacard"><small>ENGINE LOAD</small><strong id="load">0%</strong></div>
+  <div class="datacard"><small>EXHAUST TEMP</small><strong id="exhaust">20°C</strong></div>
+  <div class="datacard"><small>GEAR</small><strong id="gearDisplay">N</strong></div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Live dyno graph</h2>
+ <canvas id="graph" class="dynograph"></canvas>
+ <div style="display:flex;justify-content:space-between;color:#8194ac;font-size:10px;margin-top:8px">
+  <span>LIVE ENGINE OUTPUT</span><span>HORSEPOWER / RPM</span>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>Vehicle photos</h2>
+ <div class="photo-tabs">
+  <button id="engineTab" class="active" type="button">ENGINE BAY</button>
+  <button id="rearTab" type="button">REAR EXHAUST</button>
+ </div>
+ <div class="photo-viewer">
+  <img id="vehiclePhoto" alt="Selected vehicle photo">
+  <div class="photo-placeholder" id="photoPlaceholder">
+   <div style="font-size:48px">🔧</div>
+   <strong id="placeholderTitle">ENGINE BAY</strong>
+   <span id="placeholderText">No verified engine-bay photo is loaded yet.</span>
   </div>
-  <p class="warning">Choose an audio recording that matches the selected model. Browser audio starts only after you press Start Engine.</p>
- </section>
- <div class="bottom">BRZ'S ENGINE LAB · REAL RECORDED ENGINE SOUND SIMULATOR</div>
+ </div>
+ <div class="photo-caption" id="photoCaption">Nissan GT-R R35 · Engine bay</div>
+ <p class="warning">Choose either tab to view that part of the selected car. Changing the vehicle updates this same photo window.</p>
+</section>
+
+<section class="panel">
+ <h2>Animated exhaust test</h2>
+ <div class="exhaust-scene" id="exhaustScene">
+  <div class="rear-car">
+   <span class="tailpipe left"></span>
+   <span class="tailpipe right"></span>
+   <span class="flame left"></span>
+   <span class="flame right"></span>
+  </div>
+ </div>
+ <div class="exhaust-note" id="flameNote">Exhaust simulation is off. Flames are a visual game effect.</div>
+</section>
+
+<section class="panel">
+ <h2>Sound settings</h2>
+ <label>ENGINE RECORDING VOLUME</label>
+ <input id="volume" type="range" min="0" max="100" value="85">
+ <div class="audio-upload">
+  <label style="margin-top:0">RECORDING FOR THE SELECTED CAR</label>
+  <input type="file" id="recordingFile" accept="audio/*">
+  <small id="recordingStatus">No recording saved. The built-in generated engine sound will work automatically.</small>
+  <small>Upload an audio file to use a real recording instead of the generated sound. Recordings are saved separately for each car in this browser.</small>
+  <button id="clearRecording" type="button" style="width:100%;margin-top:10px">REMOVE THIS CAR'S RECORDING</button>
+ </div>
+ <p class="warning">Press START ENGINE to activate audio. Your browser requires a button press before it allows sound to play.</p>
+</section>
+
+<div class="bottom">BRZ'S ENGINE LAB · ENGINE SOUND SIMULATOR</div>
 </main>
+
 <script>
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id);
-const cars={
-gtr:{name:"Nissan GT-R R35",info:"3.8L V6 Twin Turbo · AWD",idle:850,limit:7500,power:565,torque:637,turbo:1.4,flames:true,enginePhoto:"",rearPhoto:""},
-supra:{name:"Toyota Supra MK4",info:"3.0L 2JZ-GTE Twin Turbo Inline 6 · RWD",idle:800,limit:7200,power:330,torque:441,turbo:1.25,flames:true,enginePhoto:"https://cdn.rmsothebys.com/c/5/9/1/6/0/c59160d534271066fe759f88ceddc486ef14124b.webp",rearPhoto:""},
-r8:{name:"Audi R8 V10",info:"5.2L Naturally Aspirated V10 · AWD",idle:900,limit:8700,power:620,torque:580,turbo:0,flames:false,enginePhoto:"",rearPhoto:""},
-m4:{name:"BMW M4 Competition",info:"3.0L S58 Twin Turbo Inline 6 · RWD",idle:800,limit:7200,power:503,torque:650,turbo:1.35,flames:true,enginePhoto:"",rearPhoto:""},
-lambo:{name:"Lamborghini Huracán",info:"5.2L Naturally Aspirated V10 · AWD",idle:950,limit:8500,power:631,torque:600,turbo:0,flames:false,enginePhoto:"",rearPhoto:""},
-jesko:{name:"Koenigsegg Jesko",info:"5.0L Twin Turbo V8 · RWD",idle:950,limit:8500,power:1280,torque:1500,turbo:1.8,flames:true,enginePhoto:"",rearPhoto:""},
-focus:{name:"Ford Focus RS Mk2",info:"2.5L Turbocharged Inline 5 · FWD",idle:850,limit:6800,power:301,torque:440,turbo:1.5,flames:true,enginePhoto:"https://images.collectingcars.com/018805/2023-03-03-024.jpg?auto=format%2Ccompress&crop=edges&cs=srgb&fit=fillmax&q=85&w=1263",rearPhoto:"https://images.cdn.autocar.co.uk/sites/autocar.co.uk/files/images/car-reviews/first-drives/legacy/rs-vc-rs0049_0.jpg"},
-v8:{name:"Ford Mustang 5.0 V8",info:"5.0L Naturally Aspirated V8 · RWD",idle:750,limit:7500,power:480,torque:570,turbo:0,flames:false,enginePhoto:"",rearPhoto:""},
-"911":{name:"Porsche 911 GT3 RS",info:"4.0L Naturally Aspirated Flat 6 · RWD",idle:950,limit:9000,power:518,torque:465,turbo:0,flames:false,enginePhoto:"",rearPhoto:""}
-};
-let car=cars.gtr,running=false,gear="N",rpm=0,targetRPM=0,throttle=0,speed=0,temp=20,exhaustTemp=20;
-let lastTime=performance.now(),graphData=Array(100).fill(0),limiterActive=false,recordedElement=null,recordingUrl=null,dbPromise=null,flameClock=0;
-let photoMode="engine";
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
 
-function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function lerp(a,b,t){return a+(b-a)*t}
+const cars={
+ gtr:{name:"Nissan GT-R R35",info:"3.8L V6 Twin Turbo · AWD",idle:850,limit:7500,power:565,torque:637,turbo:1.4,cyl:6,flames:true,enginePhoto:"",rearPhoto:""},
+ supra:{name:"Toyota Supra MK4",info:"3.0L 2JZ-GTE Twin Turbo Inline 6 · RWD",idle:800,limit:7200,power:330,torque:441,turbo:1.25,cyl:6,flames:true,enginePhoto:"https://cdn.rmsothebys.com/c/5/9/1/6/0/c59160d534271066fe759f88ceddc486ef14124b.webp",rearPhoto:""},
+ r8:{name:"Audi R8 V10",info:"5.2L Naturally Aspirated V10 · AWD",idle:900,limit:8700,power:620,torque:580,turbo:0,cyl:10,flames:false,enginePhoto:"",rearPhoto:""},
+ m4:{name:"BMW M4 Competition",info:"3.0L S58 Twin Turbo Inline 6 · RWD",idle:800,limit:7200,power:503,torque:650,turbo:1.35,cyl:6,flames:true,enginePhoto:"",rearPhoto:""},
+ lambo:{name:"Lamborghini Huracán",info:"5.2L Naturally Aspirated V10 · AWD",idle:950,limit:8500,power:631,torque:600,turbo:0,cyl:10,flames:false,enginePhoto:"",rearPhoto:""},
+ jesko:{name:"Koenigsegg Jesko",info:"5.0L Twin Turbo V8 · RWD",idle:950,limit:8500,power:1280,torque:1500,turbo:1.8,cyl:8,flames:true,enginePhoto:"",rearPhoto:""},
+ focus:{name:"Ford Focus RS Mk2",info:"2.5L Turbocharged Inline 5 · FWD",idle:850,limit:6800,power:301,torque:440,turbo:1.5,cyl:5,flames:true,enginePhoto:"https://images.collectingcars.com/018805/2023-03-03-024.jpg?auto=format%2Ccompress&crop=edges&cs=srgb&fit=fillmax&q=85&w=1263",rearPhoto:"https://images.cdn.autocar.co.uk/sites/autocar.co.uk/files/images/car-reviews/first-drives/legacy/rs-vc-rs0049_0.jpg"},
+ v8:{name:"Ford Mustang 5.0 V8",info:"5.0L Naturally Aspirated V8 · RWD",idle:750,limit:7500,power:480,torque:570,turbo:0,cyl:8,flames:false,enginePhoto:"",rearPhoto:""},
+ "911":{name:"Porsche 911 GT3 RS",info:"4.0L Naturally Aspirated Flat 6 · RWD",idle:950,limit:9000,power:518,torque:465,turbo:0,cyl:6,flames:false,enginePhoto:"",rearPhoto:""}
+};
+
+let car=cars.gtr;
+let running=false,gear="N",rpm=0,targetRPM=0,throttle=0,speed=0;
+let temp=20,exhaustTemp=20,lastTime=performance.now();
+let graphData=Array(100).fill(0),limiterActive=false,flameClock=0;
+let photoMode="engine";
+let audioContext=null,masterGain=null;
+let oscillators=[],engineFilter=null,noiseGain=null;
+let recordedElement=null,recordingUrl=null,dbPromise=null;
+let shiftTimer=0,shiftCut=0;
+
+const gearRatios=[0,3.2,2.15,1.55,1.2,.95,.78,.65];
 
 function openRecordingDB(){
  if(dbPromise)return dbPromise;
  dbPromise=new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return}
   const request=indexedDB.open("brzEngineLabRecordings",1);
-  request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains("recordings"))db.createObjectStore("recordings")};
+  request.onupgradeneeded=()=>{
+   const db=request.result;
+   if(!db.objectStoreNames.contains("recordings"))db.createObjectStore("recordings");
+  };
   request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>reject(request.error)
+  request.onerror=()=>reject(request.error);
  });
  return dbPromise;
 }
+
 async function saveRecording(id,blob,name){
  const db=await openRecordingDB();
  return new Promise((resolve,reject)=>{
   const tx=db.transaction("recordings","readwrite");
   tx.objectStore("recordings").put({blob,name},id);
-  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)
+  tx.oncomplete=resolve;
+  tx.onerror=()=>reject(tx.error);
  });
 }
 async function getRecording(id){
  const db=await openRecordingDB();
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction("recordings","readonly"),req=tx.objectStore("recordings").get(id);
-  req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)
+  const tx=db.transaction("recordings","readonly");
+  const req=tx.objectStore("recordings").get(id);
+  req.onsuccess=()=>resolve(req.result||null);
+  req.onerror=()=>reject(req.error);
  });
 }
 async function deleteRecording(id){
@@ -214,169 +301,303 @@ async function deleteRecording(id){
  return new Promise((resolve,reject)=>{
   const tx=db.transaction("recordings","readwrite");
   tx.objectStore("recordings").delete(id);
-  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)
+  tx.oncomplete=resolve;
+  tx.onerror=()=>reject(tx.error);
  });
 }
-function clearCurrentAudio(){
- if(recordedElement){recordedElement.pause();recordedElement.removeAttribute("src");recordedElement.load()}
- if(recordingUrl)URL.revokeObjectURL(recordingUrl);
- recordedElement=null;recordingUrl=null;
+
+function createAudio(){
+ if(audioContext){
+  if(audioContext.state==="suspended")audioContext.resume();
+  return;
+ }
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){
+  $("recordingStatus").textContent="This browser does not support Web Audio.";
+  return;
+ }
+ audioContext=new AC();
+
+ masterGain=audioContext.createGain();
+ masterGain.gain.value=0;
+ masterGain.connect(audioContext.destination);
+
+ engineFilter=audioContext.createBiquadFilter();
+ engineFilter.type="lowpass";
+ engineFilter.frequency.value=1100;
+ engineFilter.Q.value=1.1;
+ engineFilter.connect(masterGain);
+
+ const count=5;
+ for(let i=0;i<count;i++){
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=i===0?"sawtooth":i===1?"square":"triangle";
+  gain.gain.value=[.48,.12,.12,.08,.05][i];
+  osc.connect(gain);
+  gain.connect(engineFilter);
+  osc.start();
+  oscillators.push({osc,gain});
+ }
+
+ const sub=audioContext.createOscillator();
+ const subGain=audioContext.createGain();
+ sub.type="sine";
+ subGain.gain.value=.20;
+ sub.connect(subGain);
+ subGain.connect(masterGain);
+ sub.start();
+ oscillators.push({osc:sub,gain:subGain});
 }
+
+function engineSoundUpdate(){
+ if(!audioContext||!running||recordedElement)return;
+ const now=audioContext.currentTime;
+ const firingHz=Math.max(12,(rpm/60)*(car.cyl/2));
+ const shiftFactor=shiftCut>0?.78:1;
+ const base=firingHz*shiftFactor;
+
+ oscillators.forEach((item,i)=>{
+  let multiplier=[1,2,3,4,0.5,0.5][i]||1;
+  item.osc.frequency.setTargetAtTime(
+   Math.max(10,base*multiplier),now,.035
+  );
+ });
+
+ const rev=clamp(rpm/car.limit,0,1);
+ const load=throttle/100;
+ engineFilter.frequency.setTargetAtTime(
+  380+rev*1500+load*1100,now,.05
+ );
+
+ const volume=(.10+load*.16+rev*.07)*(shiftCut>0?.65:1);
+ masterGain.gain.setTargetAtTime(volume*(Number($("volume").value)/85),now,.06);
+}
+
+function silenceSynth(){
+ if(!audioContext||!masterGain)return;
+ masterGain.gain.setTargetAtTime(0,audioContext.currentTime,.08);
+}
+
+function updateSound(){
+ if(!running)return;
+ if(recordedElement){
+  recordedElement.volume=Number($("volume").value)/100;
+  if(recordedElement.paused)recordedElement.play().catch(()=>{});
+  const rate=clamp(.72+(rpm/car.limit)*.52,.72,1.24);
+  recordedElement.playbackRate=rate;
+ }else{
+  engineSoundUpdate();
+ }
+}
+
+function clearCurrentAudio(){
+ if(recordedElement){
+  recordedElement.pause();
+  recordedElement.removeAttribute("src");
+  recordedElement.load();
+ }
+ if(recordingUrl)URL.revokeObjectURL(recordingUrl);
+ recordedElement=null;
+ recordingUrl=null;
+}
+
 async function loadSavedRecording(){
- clearCurrentAudio();$("recordingFile").value="";
+ clearCurrentAudio();
+ $("recordingFile").value="";
  try{
   const saved=await getRecording($("carSelect").value);
-  if(!saved){$("recordingStatus").textContent="No recording saved for "+car.name+". Choose an audio file to add one.";return}
+  if(!saved){
+   $("recordingStatus").textContent="No real recording saved for "+car.name+". Built-in engine sound is ready.";
+   if(running)engineSoundUpdate();
+   return;
+  }
   recordingUrl=URL.createObjectURL(saved.blob);
   recordedElement=new Audio(recordingUrl);
-  recordedElement.loop=true;recordedElement.preload="auto";
+  recordedElement.loop=true;
+  recordedElement.preload="auto";
   recordedElement.volume=Number($("volume").value)/100;
-  $("recordingStatus").textContent="Saved recording ready: "+(saved.name||"Engine recording");
-  if(running)playRecording();
- }catch(err){$("recordingStatus").textContent="Could not load saved recording in this browser.";console.error(err)}
+  $("recordingStatus").textContent="Recording loaded: "+(saved.name||"Engine recording");
+  if(running){
+   silenceSynth();
+   recordedElement.play().catch(()=>{});
+  }
+ }catch(err){
+  $("recordingStatus").textContent="Built-in engine sound is ready. Recording storage unavailable.";
+ }
 }
+
 async function loadRecording(file){
  if(!file)return;
- if(!file.type.startsWith("audio/")){$("recordingStatus").textContent="Please choose an audio file.";return}
+ if(!file.type.startsWith("audio/")){
+  $("recordingStatus").textContent="Please select an audio file.";
+  return;
+ }
  try{
   await saveRecording($("carSelect").value,file,file.name);
   await loadSavedRecording();
-  $("recordingStatus").textContent="Saved for "+car.name+": "+file.name+". Press START ENGINE to hear it.";
-  if(running)playRecording();
- }catch(err){$("recordingStatus").textContent="Could not save this file. Try a smaller MP3 or WAV file.";console.error(err)}
-}
-function playRecording(){
- if(!recordedElement){
-  $("recordingStatus").textContent="No real recording loaded for "+car.name+". Upload an audio file in Sound Settings.";
-  return;
+  $("recordingStatus").textContent="Saved for "+car.name+": "+file.name;
+  if(running&&recordedElement){
+   silenceSynth();
+   recordedElement.play().catch(()=>{});
+  }
+ }catch(err){
+  $("recordingStatus").textContent="Could not save this recording. Try an MP3 or WAV file.";
  }
- recordedElement.volume=Number($("volume").value)/100;
- recordedElement.playbackRate=clamp(.78+(rpm/car.limit)*.38,.78,1.16);
- recordedElement.play().catch(()=>{
-  $("recordingStatus").textContent="Audio couldn't play. Try pressing START ENGINE again or uploading the recording again.";
- });
 }
-function stopRecording(){if(recordedElement){recordedElement.pause();recordedElement.currentTime=0}}
 
-/* PHOTO HOLDER: change the image in one place */
-function setPhotoMode(mode){
- photoMode=mode;
- $("engineTab").classList.toggle("selected",mode==="engine");
- $("rearTab").classList.toggle("selected",mode==="rear");
- updatePhotos();
-}
-function updatePhotos(){
- const image=$("vehiclePhoto");
- const placeholder=$("photoPlaceholder");
- const isEngine=photoMode==="engine";
- const url=isEngine?car.enginePhoto:car.rearPhoto;
- const viewName=isEngine?"ENGINE BAY":"REAR EXHAUST";
- $("photoCaption").textContent=car.name+" · "+(isEngine?"Engine bay":"Rear exhaust");
- $("photoPlaceholderTitle").textContent=viewName;
- $("photoIcon").textContent=isEngine?"🔧":"🚗";
- if(!url){
-  image.style.display="none";
-  image.removeAttribute("src");
-  placeholder.style.display="block";
-  $("photoPlaceholderText").textContent="No verified "+(isEngine?"engine-bay":"rear-exhaust")+" photo is loaded for "+car.name+" yet.";
-  return;
+function playRecordingOrSynth(){
+ createAudio();
+ if(audioContext&&audioContext.state==="suspended")audioContext.resume();
+ if(recordedElement){
+  silenceSynth();
+  recordedElement.volume=Number($("volume").value)/100;
+  recordedElement.play().catch(()=>{
+   $("recordingStatus").textContent="Tap START ENGINE again to allow the recording.";
+  });
+ }else{
+  engineSoundUpdate();
+  $("recordingStatus").textContent="Built-in generated engine sound is playing.";
  }
- placeholder.style.display="none";
- image.style.display="block";
- image.onerror=()=>{
-  image.style.display="none";
-  placeholder.style.display="block";
-  $("photoPlaceholderText").textContent="This photo link is unavailable. No verified "+(isEngine?"engine-bay":"rear-exhaust")+" photo is currently available for "+car.name+".";
- };
- image.onload=()=>{image.style.display="block";placeholder.style.display="none"};
- image.src=url;
 }
-$("engineTab").onclick=()=>setPhotoMode("engine");
-$("rearTab").onclick=()=>setPhotoMode("rear");
 
-async function updateCar(){
- car=cars[$("carSelect").value];
- $("carTitle").textContent=car.name;
- $("carInfo").textContent=car.info;
- $("rpmLimit").textContent=car.limit.toLocaleString()+" RPM";
- rpm=0;speed=0;targetRPM=0;limiterActive=false;
- shutdown();gear="N";setGearUI();updatePhotos();
- $("flameNote").textContent=car.flames?"This vehicle has a simulated brief overrun flame effect when revving hard.":"Flame effect disabled for this vehicle in this simulator.";
- await loadSavedRecording();
+function stopSound(){
+ if(recordedElement){
+  recordedElement.pause();
+  recordedElement.currentTime=0;
+ }
+ silenceSynth();
 }
-function setGearUI(){
- document.querySelectorAll("[data-gear]").forEach(b=>b.classList.toggle("selected",b.dataset.gear===gear));
- $("gearDisplay").textContent=gear;
-}
+
 function startEngine(){
  if(running)return;
- running=true;rpm=car.idle;targetRPM=car.idle;
+ createAudio();
+ if(audioContext&&audioContext.state==="suspended")audioContext.resume();
+ running=true;
+ rpm=car.idle;
+ targetRPM=car.idle;
  $("soundState").textContent="● ENGINE RUNNING";
  $("soundState").style.color="#29e89a";
- playRecording();
+ playRecordingOrSynth();
 }
+
 function shutdown(){
- running=false;throttle=0;$("throttle").value=0;$("throttleText").textContent="0%";
- targetRPM=0;stopRecording();
+ running=false;
+ throttle=0;
+ $("throttle").value=0;
+ $("throttleText").textContent="0%";
+ targetRPM=0;
+ stopSound();
  $("soundState").textContent="● ENGINE OFF";
  $("soundState").style.color="#91a1b8";
  $("exhaustScene").classList.remove("burst");
 }
+
 function setThrottle(v){
- throttle=clamp(v,0,100);
+ throttle=clamp(Number(v)||0,0,100);
  $("throttle").value=throttle;
  $("throttleText").textContent=Math.round(throttle)+"%";
+ if(running)engineSoundUpdate();
 }
+
+function setGearUI(){
+ document.querySelectorAll("[data-gear]").forEach(b=>{
+  b.classList.toggle("selected",b.dataset.gear===gear);
+ });
+ $("gearDisplay").textContent=gear;
+}
+
 function shift(newGear){
+ const gears=["N","1","2","3","4","5","6","7"];
+ if(!gears.includes(newGear)||newGear===gear)return;
+ const oldGear=gear;
+ gear=newGear;
+ setGearUI();
+
  if(!running)return;
- gear=newGear;setGearUI();
+
+ shiftCut=.18;
+ clearTimeout(shiftTimer);
+ shiftTimer=setTimeout(()=>shiftCut=0,220);
+
  if(recordedElement){
-  recordedElement.playbackRate=clamp(recordedElement.playbackRate*.88,.72,1.12);
+  const oldRate=recordedElement.playbackRate;
+  recordedElement.playbackRate=Math.max(.65,oldRate*.82);
   setTimeout(()=>{
-   if(recordedElement&&running)recordedElement.playbackRate=clamp(.78+(rpm/car.limit)*.38,.78,1.16)
+   if(recordedElement&&running){
+    recordedElement.playbackRate=clamp(.72+(rpm/car.limit)*.52,.72,1.24);
+   }
   },180);
  }
+ if(audioContext){
+  const now=audioContext.currentTime;
+  masterGain.gain.cancelScheduledValues(now);
+  masterGain.gain.setTargetAtTime(.025,now,.025);
+ }
 }
-$("startBtn").onclick=startEngine;
-$("stopBtn").onclick=shutdown;
-$("carSelect").onchange=updateCar;
-$("throttle").oninput=e=>setThrottle(+e.target.value);
-$("revBtn").onpointerdown=e=>{e.preventDefault();startEngine();setThrottle(100)};
-["pointerup","pointerleave","pointercancel"].forEach(event=>$("revBtn").addEventListener(event,()=>setThrottle(0)));
-$("gears").onclick=e=>{const b=e.target.closest("[data-gear]");if(b)shift(b.dataset.gear)};
-$("upBtn").onclick=()=>{const g=["N","1","2","3","4","5","6","7"];shift(g[Math.min(7,g.indexOf(gear)+1)])};
-$("downBtn").onclick=()=>{const g=["N","1","2","3","4","5","6","7"];shift(g[Math.max(0,g.indexOf(gear)-1)])};
-$("volume").oninput=e=>{if(recordedElement)recordedElement.volume=Number(e.target.value)/100};
-$("recordingFile").addEventListener("change",e=>loadRecording(e.target.files&&e.target.files[0]));
-$("clearRecording").onclick=async()=>{
- stopRecording();await deleteRecording($("carSelect").value);clearCurrentAudio();
- $("recordingFile").value="";
- $("recordingStatus").textContent="Recording removed for "+car.name+".";
-};
-window.addEventListener("keydown",e=>{
- if(["ArrowUp","ArrowDown"," "].includes(e.key))e.preventDefault();
- if(e.repeat)return;
- if(e.key==="ArrowUp"||e.key.toLowerCase()==="w"){startEngine();setThrottle(100)}
- if(e.key==="ArrowDown"||e.key.toLowerCase()==="s")setThrottle(0);
- if(e.key==="ArrowRight"||e.key.toLowerCase()==="e")$("upBtn").click();
- if(e.key==="ArrowLeft"||e.key.toLowerCase()==="q")$("downBtn").click();
- if(e.key.toLowerCase()==="i")startEngine();
- if(e.key.toLowerCase()==="o")shutdown();
-});
-window.addEventListener("keyup",e=>{if(["ArrowUp","w","W"].includes(e.key))setThrottle(0)});
 
-function soundUpdate(){
- if(!running||!recordedElement)return;
- recordedElement.volume=Number($("volume").value)/100;
- const rev=clamp(rpm/car.limit,0,1.15);
- recordedElement.playbackRate=clamp(.78+rev*.38,.78,1.16);
- if(recordedElement.paused)recordedElement.play().catch(()=>{});
+function changeGear(direction){
+ const gears=["N","1","2","3","4","5","6","7"];
+ const index=gears.indexOf(gear);
+ shift(gears[clamp(index+direction,0,7)]);
 }
+
+function showVehiclePhoto(){
+ const img=$("vehiclePhoto");
+ const placeholder=$("photoPlaceholder");
+ const isEngine=photoMode==="engine";
+ const photo=isEngine?car.enginePhoto:car.rearPhoto;
+ $("engineTab").classList.toggle("active",isEngine);
+ $("rearTab").classList.toggle("active",!isEngine);
+ $("placeholderTitle").textContent=isEngine?"ENGINE BAY":"REAR EXHAUST";
+ $("placeholderText").textContent=photo?"Loading vehicle photo...":"No verified "+(isEngine?"engine-bay":"rear-exhaust")+" photo is loaded for "+car.name+" yet.";
+ $("photoCaption").textContent=car.name+" · "+(isEngine?"Engine bay":"Rear exhaust");
+
+ img.onerror=()=>{
+  img.style.display="none";
+  placeholder.style.display="block";
+  $("placeholderText").textContent="This photo could not be loaded. No working image is available yet.";
+ };
+
+ if(photo){
+  placeholder.style.display="none";
+  img.style.display="block";
+  img.src=photo;
+ }else{
+  img.removeAttribute("src");
+  img.style.display="none";
+  placeholder.style.display="block";
+ }
+}
+
+function updateCar(){
+ shutdown();
+ car=cars[$("carSelect").value];
+ gear="N";
+ rpm=0;
+ speed=0;
+ targetRPM=0;
+ temp=20;
+ exhaustTemp=20;
+ limiterActive=false;
+ $("carTitle").textContent=car.name;
+ $("carInfo").textContent=car.info;
+ $("rpmLimit").textContent=car.limit.toLocaleString()+" RPM";
+ $("flameNote").textContent=car.flames
+  ?"Simulated exhaust effect enabled for this vehicle."
+  :"Exhaust flame effect disabled for this vehicle.";
+ setGearUI();
+ showVehiclePhoto();
+ loadSavedRecording();
+}
+
 function updateUI(){
- const boost=car.turbo?clamp(throttle/100*(rpm/car.limit)*car.turbo,0,car.turbo):0;
- const load=running?clamp(throttle*.8+rpm/car.limit*20,0,100):0;
- const torque=running?car.torque*clamp((rpm/car.limit)*1.5,0,1)*(.4+throttle/170):0;
- const hp=running?car.power*clamp(rpm/car.limit,0,1)*clamp(throttle/75,0,1):0;
+ const rev=clamp(rpm/car.limit,0,1);
+ const boost=car.turbo?clamp(throttle/100*rev*car.turbo,0,car.turbo):0;
+ const load=running?clamp(throttle*.8+rev*20,0,100):0;
+ const torque=running?car.torque*clamp(.45+rev*.65,0,1)*(.5+throttle/200):0;
+ const hp=running?car.power*rev*clamp(throttle/70,0,1):0;
+
  $("rpm").textContent=Math.round(rpm).toLocaleString();
  $("speed").textContent=Math.round(speed);
  $("boost").textContent=boost.toFixed(1);
@@ -386,62 +607,170 @@ function updateUI(){
  $("load").textContent=Math.round(load)+"%";
  $("temp").textContent=Math.round(temp);
  $("exhaust").textContent=Math.round(exhaustTemp)+"°C";
- $("rpmBar").style.width=clamp(rpm/car.limit*100,0,100)+"%";
+ $("rpmBar").style.width=(rev*100)+"%";
+
  const label=$("limiterState");
  label.textContent=limiterActive?"⚠ REV LIMITER CUTTING IGNITION":"REV LIMITER READY · "+car.limit.toLocaleString()+" RPM";
  label.classList.toggle("active",limiterActive);
- graphData.push(hp);if(graphData.length>100)graphData.shift();
+
+ graphData.push(hp);
+ if(graphData.length>100)graphData.shift();
  drawGraph();
 }
+
 function drawGraph(){
- const canvas=$("graph"),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ const canvas=$("graph");
+ const rect=canvas.getBoundingClientRect();
+ const dpr=window.devicePixelRatio||1;
+ if(!rect.width)return;
  if(canvas.width!==Math.round(rect.width*dpr)||canvas.height!==Math.round(rect.height*dpr)){
-  canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
+  canvas.width=Math.round(rect.width*dpr);
+  canvas.height=Math.round(rect.height*dpr);
  }
- const c=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
- c.clearRect(0,0,w,h);c.strokeStyle="#1d2b3e";c.lineWidth=1;
- for(let i=1;i<5;i++){c.beginPath();c.moveTo(0,h*i/5);c.lineTo(w,h*i/5);c.stroke()}
- c.beginPath();c.strokeStyle="#00c8ff";c.lineWidth=2*dpr;
+ const c=canvas.getContext("2d");
+ const w=canvas.width,h=canvas.height;
+ c.clearRect(0,0,w,h);
+ c.strokeStyle="#1d2b3e";
+ c.lineWidth=1;
+ for(let i=1;i<5;i++){
+  c.beginPath();c.moveTo(0,h*i/5);c.lineTo(w,h*i/5);c.stroke();
+ }
+ c.beginPath();
+ c.strokeStyle="#00c8ff";
+ c.lineWidth=2*dpr;
  graphData.forEach((v,i)=>{
-  const x=i/(graphData.length-1)*w,y=h-8*dpr-v/Math.max(1,car.power)*h*.8;
+  const x=i/(graphData.length-1)*w;
+  const y=h-8*dpr-v/Math.max(1,car.power)*h*.8;
   if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
  });
  c.stroke();
 }
+
 function loop(time){
- const dt=clamp((time-lastTime)/1000,0,.05);lastTime=time;
+ const dt=clamp((time-lastTime)/1000,0,.05);
+ lastTime=time;
+
  if(running){
-  let freeRev=car.idle+throttle/100*(car.limit-car.idle)*.93;
-  if(gear!=="N"){
-   const gearNum=Number(gear),ratio=1-(gearNum-1)*.075;
-   freeRev=car.idle+throttle/100*(car.limit-car.idle)*.9*ratio;
-   if(throttle>0)speed=lerp(speed,clamp(rpm/car.limit*220/gearNum*1.8,0,260),dt*1.1);
-   else speed=lerp(speed,0,dt*.12);
-   const loadRPM=car.idle+speed/260*car.limit*.75;
-   targetRPM=lerp(freeRev,loadRPM,clamp(speed/35,0,.85));
-  }else{speed=0;targetRPM=freeRev}
-  limiterActive=throttle>4&&rpm>=car.limit-55;
-  if(limiterActive){
-   const cutWindow=(time%150)<62;
-   targetRPM=cutWindow?car.limit-190:car.limit-18;
+  if(gear==="N"){
+   speed=lerp(speed,0,dt*3);
+   targetRPM=car.idle+(throttle/100)*(car.limit-car.idle)*.94;
+  }else{
+   const n=Number(gear);
+   const ratio=gearRatios[n];
+   const acceleration=throttle/100;
+   const topSpeed=260;
+   const speedTarget=acceleration>0
+    ?Math.min(topSpeed,(rpm/car.limit)*topSpeed*(.65+n*.08))
+    :speed;
+   speed=lerp(speed,speedTarget,dt*(.35+acceleration*1.8));
+   const wheelRPM=car.idle+speed*ratio*16;
+   const freeRev=car.idle+acceleration*(car.limit-car.idle)*.9;
+   targetRPM=clamp(lerp(wheelRPM,freeRev,.20+acceleration*.18),car.idle,car.limit);
+   if(throttle===0){
+    speed=Math.max(0,speed-dt*(2.5+n*.5));
+    targetRPM=clamp(car.idle+speed*ratio*12,car.idle,car.limit);
+   }
   }
-  rpm=lerp(rpm,targetRPM,1-Math.exp(-dt*(limiterActive?13:(throttle>0?3.8:2.8))));
+
+  limiterActive=throttle>4&&rpm>=car.limit-45;
+  if(limiterActive){
+   targetRPM=(Math.floor(time/85)%2===0)?car.limit-180:car.limit-25;
+  }
+
+  if(shiftCut>0){
+   shiftCut=Math.max(0,shiftCut-dt);
+   targetRPM*=.94;
+  }
+
+  rpm=lerp(rpm,targetRPM,1-Math.exp(-dt*(limiterActive?17:5)));
   rpm=clamp(rpm,car.idle,car.limit);
   temp=lerp(temp,85+throttle*.18,dt*.012);
-  exhaustTemp=lerp(exhaustTemp,150+throttle*4+rpm/car.limit*300,dt*.3);
-  soundUpdate();
+  exhaustTemp=lerp(exhaustTemp,150+throttle*4+(rpm/car.limit)*300,dt*.3);
+  updateSound();
  }else{
-  limiterActive=false;rpm=lerp(rpm,0,dt*5);speed=0;
-  temp=lerp(temp,20,dt*.02);exhaustTemp=lerp(exhaustTemp,20,dt*.3);
+  limiterActive=false;
+  rpm=lerp(rpm,0,dt*5);
+  speed=0;
+  temp=lerp(temp,20,dt*.02);
+  exhaustTemp=lerp(exhaustTemp,20,dt*.3);
  }
+
  flameClock+=dt;
  const hardRev=running&&car.flames&&rpm>car.limit*.72&&throttle>78;
  const liftPop=running&&car.flames&&throttle===0&&rpm>car.limit*.48&&Math.sin(flameClock*13)>.94;
  $("exhaustScene").classList.toggle("burst",!!(hardRev||liftPop));
- updateUI();requestAnimationFrame(loop);
+
+ updateUI();
+ requestAnimationFrame(loop);
 }
+
+$("startBtn").onclick=startEngine;
+$("stopBtn").onclick=shutdown;
+$("carSelect").onchange=updateCar;
+$("throttle").oninput=e=>setThrottle(e.target.value);
+$("revBtn").addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ startEngine();
+ setThrottle(100);
+});
+["pointerup","pointerleave","pointercancel"].forEach(event=>{
+ $("revBtn").addEventListener(event,()=>setThrottle(0));
+});
+$("gears").onclick=e=>{
+ const b=e.target.closest("[data-gear]");
+ if(b)shift(b.dataset.gear);
+};
+$("upBtn").onclick=()=>changeGear(1);
+$("downBtn").onclick=()=>changeGear(-1);
+
+$("volume").oninput=e=>{
+ if(recordedElement)recordedElement.volume=Number(e.target.value)/100;
+ if(audioContext&&masterGain&&!recordedElement)engineSoundUpdate();
+};
+
+$("recordingFile").addEventListener("change",e=>{
+ loadRecording(e.target.files&&e.target.files[0]);
+});
+
+$("clearRecording").onclick=async()=>{
+ try{
+  await deleteRecording($("carSelect").value);
+  clearCurrentAudio();
+  $("recordingFile").value="";
+  $("recordingStatus").textContent="Recording removed. Built-in engine sound is ready.";
+  if(running)engineSoundUpdate();
+ }catch(err){
+  $("recordingStatus").textContent="Could not remove the recording.";
+ }
+};
+
+$("engineTab").onclick=()=>{
+ photoMode="engine";
+ showVehiclePhoto();
+};
+$("rearTab").onclick=()=>{
+ photoMode="rear";
+ showVehiclePhoto();
+};
+
+window.addEventListener("keydown",e=>{
+ if(["ArrowUp","ArrowDown"," "].includes(e.key))e.preventDefault();
+ if(e.repeat)return;
+ if(e.key==="ArrowUp"||e.key.toLowerCase()==="w"){
+  startEngine();setThrottle(100);
+ }
+ if(e.key==="ArrowDown"||e.key.toLowerCase()==="s")setThrottle(0);
+ if(e.key==="ArrowRight"||e.key.toLowerCase()==="e")changeGear(1);
+ if(e.key==="ArrowLeft"||e.key.toLowerCase()==="q")changeGear(-1);
+ if(e.key.toLowerCase()==="i")startEngine();
+ if(e.key.toLowerCase()==="o")shutdown();
+});
+window.addEventListener("keyup",e=>{
+ if(["ArrowUp","w","W"].includes(e.key))setThrottle(0);
+});
+
 setGearUI();
-updatePhotos();
+showVehiclePhoto();
 loadSavedRecording();
 requestAnimationFrame(loop);
 })();
