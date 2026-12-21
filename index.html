@@ -34,6 +34,11 @@ h2{font-size:15px;letter-spacing:1px;text-transform:uppercase;margin:0 0 15px}
 .rpmtop{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 .bar{height:13px;background:#263347;border-radius:20px;overflow:hidden;margin-top:10px}
 .barfill{height:100%;width:0%;background:linear-gradient(90deg,#00d69a,#00c8ff,#ffb52e,#ff304d);transition:width .06s}
+.limiter-state{font-size:11px;color:#91a9c6;margin-top:8px;min-height:14px}
+.limiter-state.active{color:#ff5668;font-weight:900;text-shadow:0 0 10px #ff304d66}
+.audio-upload{background:#09111d;border:1px dashed #36516f;border-radius:10px;padding:14px;margin-top:12px}
+.audio-upload input{width:100%;color:#91a9c6;font-size:12px}
+.audio-upload small{display:block;color:#91a9c6;line-height:1.5;margin-top:8px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 button,select{background:#1a293d;color:white;border:1px solid #334a66;padding:13px;border-radius:8px;font-weight:bold;cursor:pointer}
 button:hover{border-color:var(--blue);background:#203953}
@@ -120,6 +125,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
    <div class="rpmarea">
     <div class="rpmtop"><span>RPM LIMIT</span><span id="rpmLimit">8,000 RPM</span></div>
     <div class="bar"><div class="barfill" id="rpmBar"></div></div>
+    <div class="limiter-state" id="limiterState">REV LIMITER READY</div>
    </div>
   </section>
  </div>
@@ -185,7 +191,15 @@ input[type=range]{width:100%;accent-color:var(--blue)}
   <label>EXHAUST SOUND</label>
   <input id="exhaustVol" type="range" min="0" max="100" value="75">
   <button id="popBtn" style="width:100%;margin-top:15px">🔥 TEST EXHAUST POP</button>
-  <p class="warning">Audio is synthesized in real time using Web Audio. Actual sound character varies by vehicle configuration. This is a simulation, not a recording of the real engines.</p>
+
+  <div class="audio-upload">
+   <label style="margin-top:0">LOAD A REAL RECORDED ENGINE SOUND</label>
+   <input type="file" id="recordingFile" accept="audio/*">
+   <small id="recordingStatus">No recording loaded. Download an engine recording and select it here. It will be used as an extra sound layer while you rev.</small>
+   <small><a href="https://pixabay.com/sound-effects/technology-car-engine-start-idle-and-revving-33510/" target="_blank" rel="noopener" style="color:#00c8ff">Get a free recorded engine sound from Pixabay ↗</a></small>
+   <button id="clearRecording" type="button" style="width:100%;margin-top:10px">REMOVE RECORDING</button>
+  </div>
+  <p class="warning">The built-in engine sound is synthesised. An uploaded recording adds real recorded audio, but a general recording is not an exact recording of each selected car.</p>
  </section>
  <div class="bottom">BRZ'S ENGINE LAB · HYPER REALISTIC ENGINE TESTING SIMULATOR</div>
 </main>
@@ -197,15 +211,15 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 const $=id=>document.getElementById(id);
 
 const cars={
-gtr:{name:"Nissan GT-R R35",info:"3.8L V6 Twin Turbo · AWD",idle:850,limit:7500,power:565,torque:637,cyl:6,turbo:1.4,ratio:1.0,wave:"sawtooth",tone:1.0,rough:.18},
-supra:{name:"Toyota Supra MK5",info:"3.0L Inline 6 Turbo · RWD",idle:800,limit:7200,power:382,torque:500,cyl:6,turbo:1.25,ratio:1.05,wave:"sawtooth",tone:1.08,rough:.10},
-r8:{name:"Audi R8 V10",info:"5.2L Naturally Aspirated V10 · AWD",idle:900,limit:8700,power:620,torque:580,cyl:10,turbo:0,ratio:1.1,wave:"triangle",tone:1.45,rough:.06},
-m4:{name:"BMW M4 Competition",info:"3.0L Inline 6 Twin Turbo · RWD",idle:800,limit:7200,power:503,torque:650,cyl:6,turbo:1.35,ratio:1,wave:"sawtooth",tone:1.12,rough:.13},
-lambo:{name:"Lamborghini Huracán",info:"5.2L Naturally Aspirated V10 · AWD",idle:950,limit:8500,power:631,torque:600,cyl:10,turbo:0,ratio:1.2,wave:"sawtooth",tone:1.5,rough:.08},
-jesko:{name:"Koenigsegg Jesko",info:"5.0L Twin Turbo V8 · RWD",idle:950,limit:8500,power:1280,torque:1500,cyl:8,turbo:1.8,ratio:0.8,wave:"sawtooth",tone:1.28,rough:.22},
-focus:{name:"Ford Focus RS",info:"2.3L Turbo Inline 4 · AWD",idle:850,limit:6800,power:350,torque:470,cyl:4,turbo:1.5,ratio:0.85,wave:"square",tone:.82,rough:.30},
-v8:{name:"Ford Mustang V8",info:"5.0L Naturally Aspirated V8 · RWD",idle:750,limit:7500,power:480,torque:570,cyl:8,turbo:0,ratio:0.9,wave:"sawtooth",tone:.78,rough:.28},
-"911":{name:"Porsche 911 GT3 RS",info:"4.0L Naturally Aspirated Flat 6 · RWD",idle:950,limit:9000,power:518,torque:465,cyl:6,turbo:0,ratio:1.15,wave:"triangle",tone:1.38,rough:.09}
+gtr:{name:"Nissan GT-R R35",info:"3.8L V6 Twin Turbo · AWD",idle:850,limit:7500,power:565,torque:637,cyl:6,turbo:1.4,ratio:1.0},
+supra:{name:"Toyota Supra MK5",info:"3.0L Inline 6 Turbo · RWD",idle:800,limit:7200,power:382,torque:500,cyl:6,turbo:1.25,ratio:1.05},
+r8:{name:"Audi R8 V10",info:"5.2L Naturally Aspirated V10 · AWD",idle:900,limit:8700,power:620,torque:580,cyl:10,turbo:0,ratio:1.1},
+m4:{name:"BMW M4 Competition",info:"3.0L Inline 6 Twin Turbo · RWD",idle:800,limit:7200,power:503,torque:650,cyl:6,turbo:1.35,ratio:1},
+lambo:{name:"Lamborghini Huracán",info:"5.2L Naturally Aspirated V10 · AWD",idle:950,limit:8500,power:631,torque:600,cyl:10,turbo:0,ratio:1.2},
+jesko:{name:"Koenigsegg Jesko",info:"5.0L Twin Turbo V8 · RWD",idle:950,limit:8500,power:1280,torque:1500,cyl:8,turbo:1.8,ratio:0.8},
+focus:{name:"Ford Focus RS",info:"2.3L Turbo Inline 4 · AWD",idle:850,limit:6800,power:350,torque:470,cyl:4,turbo:1.5,ratio:0.85},
+v8:{name:"Ford Mustang V8",info:"5.0L Naturally Aspirated V8 · RWD",idle:750,limit:7500,power:480,torque:570,cyl:8,turbo:0,ratio:0.9},
+"911":{name:"Porsche 911 GT3 RS",info:"4.0L Naturally Aspirated Flat 6 · RWD",idle:950,limit:9000,power:518,torque:465,cyl:6,turbo:0,ratio:1.15}
 };
 
 let car=cars.gtr;
@@ -216,6 +230,9 @@ let oscillators=[],filters=[],turboGain=null;
 let lastTime=performance.now();
 let graphData=Array(100).fill(0);
 let lastPop=0;
+let lastLimiterCrack=0;
+let limiterActive=false;
+let recordedElement=null,recordedSource=null,recordedGain=null,recordingUrl=null;
 
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function lerp(a,b,t){return a+(b-a)*t}
@@ -225,7 +242,7 @@ function updateCar(){
  $("carTitle").textContent=car.name;
  $("carInfo").textContent=car.info;
  $("rpmLimit").textContent=car.limit.toLocaleString()+" RPM";
- rpm=0;speed=0;targetRPM=0;
+ rpm=0;speed=0;targetRPM=0;limiterActive=false;
  shutdown();
  gear="N";setGearUI();
 }
@@ -237,50 +254,129 @@ function setGearUI(){
  $("gearDisplay").textContent=gear;
 }
 
+function connectRecordedAudio(){
+ if(!audio||!recordedElement||recordedSource)return;
+ try{
+  recordedElement.loop=true;
+  recordedElement.crossOrigin="anonymous";
+  recordedSource=audio.createMediaElementSource(recordedElement);
+  recordedGain=audio.createGain();
+  recordedGain.gain.value=0;
+  recordedSource.connect(recordedGain);
+  recordedGain.connect(master);
+ }catch(err){
+  console.warn("Could not connect uploaded engine recording",err);
+ }
+}
+
+function loadRecording(file){
+ if(!file)return;
+ if(!file.type.startsWith("audio/")){
+  $("recordingStatus").textContent="Please choose an audio file.";
+  return;
+ }
+ if(recordingUrl)URL.revokeObjectURL(recordingUrl);
+ recordingUrl=URL.createObjectURL(file);
+ recordedElement=new Audio(recordingUrl);
+ recordedElement.loop=true;
+ recordedElement.preload="auto";
+ recordedSource=null;
+ recordedGain=null;
+ if(audio)connectRecordedAudio();
+ $("recordingStatus").textContent="Loaded: "+file.name+". Start the engine to hear the recording mixed with the engine sound.";
+ if(running)playRecording();
+}
+
+function playRecording(){
+ if(!recordedElement)return;
+ if(audio)connectRecordedAudio();
+ recordedElement.playbackRate=clamp(.72+(rpm/car.limit)*.48,.72,1.2);
+ recordedElement.play().then(()=>{
+  if(recordedGain)recordedGain.gain.setTargetAtTime(.28,audio.currentTime,.2);
+ }).catch(()=>{
+  $("recordingStatus").textContent="Recording loaded. Press START ENGINE to allow playback.";
+ });
+}
+
+function stopRecording(){
+ if(recordedElement){recordedElement.pause();recordedElement.currentTime=0;}
+ if(recordedGain&&audio)recordedGain.gain.setTargetAtTime(0,audio.currentTime,.12);
+}
+
 async function initAudio(){
- if(audio){if(audio.state==="suspended")await audio.resume();return;}
+ if(audio){
+  if(audio.state==="suspended")await audio.resume();
+  return;
+ }
  const AC=window.AudioContext||window.webkitAudioContext;
  audio=new AC();
- master=audio.createGain();master.gain.value=Number($("volume").value)/100;master.connect(audio.destination);
- engineGain=audio.createGain();engineGain.gain.value=0;engineGain.connect(master);
 
- // Layered firing pulses and harmonics; the selected engine changes their character.
- const osc1=audio.createOscillator(),osc2=audio.createOscillator(),osc3=audio.createOscillator(),sub=audio.createOscillator();
- osc1.type="sawtooth";osc2.type="triangle";osc3.type="square";sub.type="sine";
- const f1=audio.createBiquadFilter(),f2=audio.createBiquadFilter(),f3=audio.createBiquadFilter();
- f1.type="lowpass";f1.frequency.value=650;f1.Q.value=.7;
- f2.type="bandpass";f2.frequency.value=950;f2.Q.value=.65;
- f3.type="lowpass";f3.frequency.value=260;f3.Q.value=.8;
- const g1=audio.createGain(),g2=audio.createGain(),g3=audio.createGain(),gs=audio.createGain();
- g1.gain.value=.19;g2.gain.value=.075;g3.gain.value=.018;gs.gain.value=.22;
+ master=audio.createGain();
+ master.gain.value=Number($("volume").value)/100;
+ master.connect(audio.destination);
+ connectRecordedAudio();
+
+ engineGain=audio.createGain();
+ engineGain.gain.value=0;
+ engineGain.connect(master);
+
+ const osc1=audio.createOscillator();
+ const osc2=audio.createOscillator();
+ const osc3=audio.createOscillator();
+ const sub=audio.createOscillator();
+
+ osc1.type="sawtooth";
+ osc2.type="triangle";
+ osc3.type="square";
+ sub.type="sine";
+
+ const f1=audio.createBiquadFilter();
+ f1.type="lowpass";f1.frequency.value=800;
+ const f2=audio.createBiquadFilter();
+ f2.type="lowpass";f2.frequency.value=1100;
+ const f3=audio.createBiquadFilter();
+ f3.type="lowpass";f3.frequency.value=350;
+
+ const g1=audio.createGain();g1.gain.value=.24;
+ const g2=audio.createGain();g2.gain.value=.12;
+ const g3=audio.createGain();g3.gain.value=.035;
+ const gs=audio.createGain();gs.gain.value=.2;
+
  osc1.connect(f1);f1.connect(g1);g1.connect(engineGain);
  osc2.connect(f2);f2.connect(g2);g2.connect(engineGain);
  osc3.connect(f3);f3.connect(g3);g3.connect(engineGain);
  sub.connect(gs);gs.connect(engineGain);
+
  [osc1,osc2,osc3,sub].forEach(o=>o.start());
- oscillators=[osc1,osc2,osc3,sub];filters=[f1,f2,f3];
+ oscillators=[osc1,osc2,osc3,sub];
+ filters=[f1,f2,f3];
 
- // Exhaust and intake noise add texture instead of a plain electronic tone.
- const buffer=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate),data=buffer.getChannelData(0);
- for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.7;
- const exhaust=audio.createBufferSource();exhaust.buffer=buffer;exhaust.loop=true;
- const exhaustFilter=audio.createBiquadFilter();exhaustFilter.type="lowpass";exhaustFilter.frequency.value=500;
- const exhaustGain=audio.createGain();exhaustGain.gain.value=0;
- exhaust.connect(exhaustFilter);exhaustFilter.connect(exhaustGain);exhaustGain.connect(master);exhaust.start();
- window.exhaustNoise=exhaustGain;window.exhaustFilter=exhaustFilter;
+ // Turbo oscillator
+ const turbo=audio.createOscillator();
+ turbo.type="sawtooth";
+ const tf=audio.createBiquadFilter();
+ tf.type="bandpass";tf.frequency.value=1800;tf.Q.value=1.2;
+ turboGain=audio.createGain();
+ turboGain.gain.value=0;
+ turbo.connect(tf);tf.connect(turboGain);turboGain.connect(master);
+ turbo.start();
+ filters.push(tf);
+ window.turboOsc=turbo;
 
- const intake=audio.createBufferSource();intake.buffer=buffer;intake.loop=true;
- const intakeFilter=audio.createBiquadFilter();intakeFilter.type="highpass";intakeFilter.frequency.value=700;
- const intakeGain=audio.createGain();intakeGain.gain.value=0;
- intake.connect(intakeFilter);intakeFilter.connect(intakeGain);intakeGain.connect(master);intake.start();
- window.intakeGain=intakeGain;
-
- const turbo=audio.createOscillator();turbo.type="sine";
- const turboFilter=audio.createBiquadFilter();turboFilter.type="bandpass";turboFilter.frequency.value=1800;turboFilter.Q.value=2.2;
- turboGain=audio.createGain();turboGain.gain.value=0;
- turbo.connect(turboFilter);turboFilter.connect(turboGain);turboGain.connect(master);turbo.start();
- window.turboOsc=turbo;window.turboFilter=turboFilter;
+ // Exhaust noise
+ const buffer=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+ const noise=audio.createBufferSource();
+ noise.buffer=buffer;noise.loop=true;
+ const nf=audio.createBiquadFilter();
+ nf.type="lowpass";nf.frequency.value=300;
+ const ng=audio.createGain();ng.gain.value=0;
+ noise.connect(nf);nf.connect(ng);ng.connect(master);
+ noise.start();
+ window.exhaustNoise=ng;
 }
+
 function startEngine(){
  if(running)return;
  initAudio().then(()=>{
@@ -290,6 +386,7 @@ function startEngine(){
   $("soundState").textContent="● ENGINE RUNNING";
   $("soundState").style.color="#29e89a";
   engineGain.gain.setTargetAtTime(.7,audio.currentTime,.3);
+  playRecording();
  });
 }
 
@@ -303,6 +400,7 @@ function shutdown(){
   engineGain.gain.setTargetAtTime(0,audio.currentTime,.2);
   turboGain.gain.setTargetAtTime(0,audio.currentTime,.1);
  }
+ stopRecording();
  $("soundState").textContent="● ENGINE OFF";
  $("soundState").style.color="#91a1b8";
 }
@@ -377,6 +475,15 @@ function pop(){
  o.start(now);o.stop(now+.18);
 }
 
+$("recordingFile").addEventListener("change",e=>loadRecording(e.target.files&&e.target.files[0]));
+$("clearRecording").onclick=()=>{
+ stopRecording();
+ if(recordingUrl)URL.revokeObjectURL(recordingUrl);
+ recordingUrl=null;recordedElement=null;recordedSource=null;recordedGain=null;
+ $("recordingFile").value="";
+ $("recordingStatus").textContent="No recording loaded.";
+};
+
 $("popBtn").onclick=async()=>{
  await initAudio();
  startEngine();
@@ -401,37 +508,42 @@ window.addEventListener("keyup",e=>{
 
 function soundUpdate(dt){
  if(!audio||!running)return;
- const now=audio.currentTime,rev=clamp(rpm/car.limit,0,1.12);
- const firing=Math.max(18,rpm/60*car.cyl/2),load=clamp(throttle/100,0,1);
- const tone=car.tone||1,rough=car.rough||.1;
+ const now=audio.currentTime;
+ const rev=clamp(rpm/car.limit,0,1.15);
+ const firing=rpm/60*car.cyl/2;
+ const base=Math.max(15,firing);
 
- // V10s are brighter and smoother; V8s have more low-end body;
- // four-cylinder engines have a sharper, rougher edge.
- oscillators[0].type=car.wave||"sawtooth";
- oscillators[1].type="triangle";
- oscillators[2].type=rough>.2?"square":"sawtooth";
- oscillators[0].frequency.setTargetAtTime(firing,now,.035);
- oscillators[1].frequency.setTargetAtTime(firing*2.003,now,.04);
- oscillators[2].frequency.setTargetAtTime(firing*.5,now,.05);
- oscillators[3].frequency.setTargetAtTime(Math.max(18,firing*.25),now,.06);
- filters[0].frequency.setTargetAtTime((300+rev*1650)*tone,now,.07);
- filters[1].frequency.setTargetAtTime((450+rev*2350)*tone,now,.07);
- filters[2].frequency.setTargetAtTime(120+rev*520,now,.08);
- engineGain.gain.setTargetAtTime(.20+load*.30+rev*.10,now,.055);
+ oscillators[0].frequency.setTargetAtTime(base,now,.025);
+ oscillators[1].frequency.setTargetAtTime(base*2.01,now,.035);
+ oscillators[2].frequency.setTargetAtTime(base*.5,now,.04);
+ oscillators[3].frequency.setTargetAtTime(base*.25,now,.04);
 
- const exhaustLevel=Number($("exhaustVol").value)/100;
- const airLevel=Number($("turboVol").value)/100;
- window.exhaustFilter.frequency.setTargetAtTime((260+rev*1500+load*900)*tone,now,.08);
- window.exhaustNoise.gain.setTargetAtTime((.006+rev*load*(.025+rough*.035))*exhaustLevel,now,.09);
- window.intakeGain.gain.setTargetAtTime(load*rev*.035*airLevel,now,.08);
+ filters[0].frequency.setTargetAtTime(250+rev*1900,now,.06);
+ filters[1].frequency.setTargetAtTime(350+rev*2700,now,.06);
+ filters[2].frequency.setTargetAtTime(100+rev*700,now,.06);
 
- if(car.turbo>0){
-  const boost=clamp(load*rev*car.turbo,0,car.turbo);
-  turboGain.gain.setTargetAtTime(boost*.018*airLevel,now,.13);
-  window.turboOsc.frequency.setTargetAtTime(650+boost*1250+rev*650,now,.12);
-  window.turboFilter.frequency.setTargetAtTime(1300+boost*1100,now,.12);
- }else turboGain.gain.setTargetAtTime(0,now,.12);
+ const vol=clamp(.25+throttle/130,.2,.95);
+ engineGain.gain.setTargetAtTime(limiterActive ? .055 : vol,now,limiterActive ? .008 : .06);
+ if(recordedElement){
+  recordedElement.playbackRate=clamp(.72+rev*.48,.72,1.2);
+  if(recordedGain)recordedGain.gain.setTargetAtTime(limiterActive ? .025 : .28,now,limiterActive ? .008 : .08);
+ }
+
+ if(car.turbo){
+  const boost=clamp((throttle/100)*rev*car.turbo,0,car.turbo);
+  const tvol=Number($("turboVol").value)/100;
+  turboGain.gain.setTargetAtTime(boost*.025*tvol,now,.09);
+  window.turboOsc.frequency.setTargetAtTime(700+boost*1900+rpm*.1,now,.08);
+ }else{
+  turboGain.gain.setTargetAtTime(0,now,.1);
+ }
+ window.exhaustNoise.gain.setTargetAtTime(
+  clamp(rev*throttle/100*.045,0,.04)*Number($("exhaustVol").value)/100,
+  now,.08
+ );
+ window.exhaustNoise.gain.value*=1;
 }
+
 function updateUI(){
  const boost=car.turbo?clamp(throttle/100*(rpm/car.limit)*car.turbo,0,car.turbo):0;
  const load=running?clamp(throttle*.8+rpm/car.limit*20,0,100):0;
@@ -448,6 +560,9 @@ function updateUI(){
  $("temp").textContent=Math.round(temp);
  $("exhaust").textContent=Math.round(exhaustTemp)+"°C";
  $("rpmBar").style.width=clamp(rpm/car.limit*100,0,100)+"%";
+ const limiterLabel=$("limiterState");
+ limiterLabel.textContent=limiterActive?"⚠ REV LIMITER CUTTING IGNITION":"REV LIMITER READY · "+car.limit.toLocaleString()+" RPM";
+ limiterLabel.classList.toggle("active",limiterActive);
 
  graphData.push(hp);
  if(graphData.length>100)graphData.shift();
@@ -498,19 +613,27 @@ function loop(time){
    targetRPM=freeRev;
   }
 
-  if(rpm>car.limit*.97&&throttle>0){
-   targetRPM=car.limit*.96;
-   if(Math.random()<dt*8)pop();
+  // Hard-cut limiter: at the redline the simulated ECU cuts ignition in
+  // short pulses, making RPM dip and recover instead of passing the limit.
+  limiterActive=throttle>4 && rpm>=car.limit-55;
+  if(limiterActive){
+   const cutWindow=(time%150)<62;
+   targetRPM=cutWindow?car.limit-190:car.limit-18;
+   if(cutWindow && audio && time-lastLimiterCrack>360){
+    lastLimiterCrack=time;
+    if(car.turbo===0 || car.cyl>=8)pop();
+   }
   }
 
-  rpm=lerp(rpm,targetRPM,1-Math.exp(-dt*(throttle>0?3.8:2.8)));
-  rpm=clamp(rpm,car.idle,car.limit*1.03);
+  rpm=lerp(rpm,targetRPM,1-Math.exp(-dt*(limiterActive?13:(throttle>0?3.8:2.8))));
+  rpm=clamp(rpm,car.idle,car.limit);
 
   temp=lerp(temp,85+throttle*.18,dt*.012);
   exhaustTemp=lerp(exhaustTemp,150+throttle*4+rpm/car.limit*300,dt*.3);
 
   soundUpdate(dt);
  }else{
+  limiterActive=false;
   rpm=lerp(rpm,0,dt*5);
   speed=0;
   temp=lerp(temp,20,dt*.02);
